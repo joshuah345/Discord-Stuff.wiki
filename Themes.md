@@ -2,39 +2,105 @@ Variables in `:root` can be moved into a respective :root.theme- selector to hav
 All variables existing in `:root, .theme-dark, .theme-light {}` are constant regardless of the current theme. 
 
 
+Things to note:
+1. All background images must be in the format of url("link-to-image"). Ideally you should encode images in base64 to avoid unneeded reloading and network usage. A tool to do so can be found [here.](https://base64.guru/converter/encode/image) Choose CSS background image as the output and use the `url();` portion.
+2. Blur will not render/appear unless you have a transparent color or a background image.
+3. Background images can be used at the same time as colors in this theme. If your color has alpha (transparency) it will tint the background image to that color (aka multiplying the values).
+4. Borders will not appear if you don't have a color set. Borders can have transparency as well.
+- If you would like a transparent color, I suggest using rgba(). The format is "rgba(red,green,blue,alpha)", where red, green and blue can be from 0-255 and alpha can be from 0-1.
+5. Setting border widths to `0` is the same as disabling them.
+6. Set variables to `unset` if you want them to use their default value.
+7. To save time, you can re-use a value of a variable across the theme by using `var(--variable-name)`.
+
+- ex. 
+`--sidebar-border-color: var(--guilds-border-color);`
+
+***
+
 
 # Unity
 
 ## General
 
 
+`--unity-background-image`
+`--unity-background-color`
+> Background for area behind the UI. This will only be visible if you're using `--unity-opacity`, transparent colors for elements or gaps. 
+<br>
+
+`--unity-opacity`
+> How transparent the main UI should be. Note: this changes the opacity of Sidebar/Guild List/Panels and Chat elements, meaning this applies to text and not just backgrounds. Values should be a percentage or from `0` to `1`. 
+<br>
+
+`--unity-radius`
+> How much to round (most) ui elements. A few are currently set to be circular.
+<br>
+
 
 ## Gaps
 
-`--unity-gaps: ;`
+`--unity-gaps`
 > Toggle for gaps between ui elements (guilds, sidebar, notices, chat).
 Set to 0 to disable, else set to 1 or greater to enable. All margin/inset variables (that aren't for settings modal) will do nothing while this is set to 0.
 <br>
 
-`--unity-inset: ;`
-> Width of gap between sidebar/guild list/chat/panels as well as the edges of the window.
+`--unity-inset`
+> Width of gaps between Chat/Sidebar/Guild List as well as the edges of the window.
 
-### Guild List
+## Guild List
 
-`--guilds-margin-left: ;`
+`--guilds-margin-left`
 > How far to push the guilds list from the left edge. 
 <br>
 
-`--guilds-top-bottom-inset: ;` 
-Set this if you want the guild list to have a margin on the top and bottom that's independent from --unity-inset. value in px preferred. While this is unset, the guild list will have the same top/bottom margin as --unity-inset. macOS users will have a specific margin at the top when unset to avoid having guild list content appearing below window buttons.
+`--guilds-top-bottom-inset` 
+> Set this if you want the guild list to have a margin on the top and bottom that's independent from `--unity-inset`. value in px preferred. While this is unset, the guild list will have the same top/bottom margin as `--unity-inset`. macOS users will have a specific margin at the top when unset to avoid having guild list content appearing below window buttons.
+<br>
+
+`--guilds-border-width`
+> Width of border for guild list (use a value in px).
+<br>
+
+`--guilds-border-color`
+> Color of border for guild list.
 
 
+## Sidebar
 
 ## Backgrounds
 
 ## Borders
 
+
+
+`--sidebar-border-width`
+`--sidebar-border-color`
+
+`--panels-border-width`
+`--panels-border-color`
+
 ## Chat Bubbles
 
-## Settings Modal
 
+
+## Settings Modals
+
+`--unity-settings-icons`
+> Set to `1` to enable icons in User Settings. Set to `0` to disable.
+<br>
+
+`--unity-settings-icon-size`
+> Size of icons in User Settings.
+<br>
+
+`--hide-ui-settings-open`
+> Set to `1` to hide the main user interface when any settings overlays (User Settings/Server Settings/Thread Settings) are present. 
+<br>
+
+`--settings-margin`
+> How large the gap between the Settings window and window edge should be. By default, this is relative to the viewport (window) size. (vh/vw sizes prefered.)
+<br>
+
+`--settings-bg-blur-radius`
+> How intense the background blur should be when settings are open.
+<br>
