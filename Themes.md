@@ -5,27 +5,49 @@ All variables existing in `:root, .theme-dark, .theme-light {}` are constant reg
 Things to note:
 1. All background images must be in the format of url("link-to-image"). Ideally you should encode images in base64 to avoid unneeded reloading and network usage. A tool to do so can be found [here.](https://base64.guru/converter/encode/image) Choose CSS background image as the output and use the `url();` portion.
 2. Blur will not render/appear unless you have a transparent color or a background image.
-3. Background images can be used at the same time as colors in this theme. If your color has alpha (transparency) it will tint the background image to that color (aka multiplying the values).
+3. Background images can be used at the same time as colors in this theme. If your color has alpha (transparency) it will tint the background image to that color (aka multiplying the values). For your background image to be visible, you must have the elements background color set to `transparent` or a transparent color.
 4. Borders will not appear if you don't have a color set. Borders can have transparency as well.
 - If you would like a transparent color, I suggest using rgba(). The format is "rgba(red,green,blue,alpha)", where red, green and blue can be from 0-255 and alpha can be from 0-1.
 5. Setting border widths to `0` is the same as disabling them.
 6. Set variables to `unset` if you want them to use their default value.
-7. To save time, you can re-use a value of a variable across the theme by using `var(--variable-name)`.
+7. To save time, you can reuse a value of a variable across the theme by using `var(--variable-name)`.
 
 - ex. 
 `--sidebar-border-color: var(--guilds-border-color);`
+
+8. The current accent color can be reused as a single color. its variable is `var(--brand-experiment)`
+
+"guilds" refers to the server list. <br>
+"Sidebar" refers to the channel/chats list. <br>
+"panels" refers to the area where your username and VC controls appears.<br>
+"chat" is either the chat area or whatever exists to the right of the sidebar. <br>
+"threads" refer to open forum posts.
 
 ***
 
 
 # Unity
 
+## Colors
+
+`--unity-accent-hue` <br>
+`--unity-accent-saturation` <br>
+`--unity-accent-lightness`
+> These three variables control the accent color of the theme. Convert your desired color to hsl and replace the respective values. 
+<br>
+
+`--unity-badge-color`
+> Background color for badges and new mention notices
+
 ## General
 
-
-`--unity-background-image`
+`--unity-background-image` <br>
 `--unity-background-color`
 > Background for area behind the UI. This will only be visible if you're using `--unity-opacity`, transparent colors for elements or gaps. 
+<br>
+
+`--unity-blur-radius`
+> How much to blur backgrounds of menus and other floating items.
 <br>
 
 `--unity-opacity`
@@ -36,12 +58,14 @@ Things to note:
 > How much to round (most) ui elements. A few are currently set to be circular.
 <br>
 
+`--unity-custom-font`
+> Custom font for the theme if you have the font installed or imported in CSS. Theme uses Samsung One by default. 
 
 ## Gaps
 
 `--unity-gaps`
 > Toggle for gaps between ui elements (guilds, sidebar, notices, chat).
-Set to 0 to disable, else set to 1 or greater to enable. All margin/inset variables (that aren't for settings modal) will do nothing while this is set to 0.
+Set to 0 to disable, else set to 1 or greater to enable. All margin/inset variables (that aren't for settings modal) will do nothing while this is set to 0. Setting this to 0 will also disable all borders.
 <br>
 
 `--unity-inset`
@@ -63,25 +87,106 @@ Set to 0 to disable, else set to 1 or greater to enable. All margin/inset variab
 
 `--guilds-border-color`
 > Color of border for guild list.
+<br>
 
+`--guilds-background-color` <br>
+`--guilds-background-image`
+> Backgrounds for area behind guild list.
+
+`--guilds-background-blur`
+> How much to blur the background of the guild list (in px).
 
 ## Sidebar
 
-## Backgrounds
-
-## Borders
-
-
-
 `--sidebar-border-width`
+> Width of border for sidebar (use a value in px).
+
 `--sidebar-border-color`
+> Color of border for sidebar.
+<br>
+
+`--sidebar-background-color` <br>
+`--sidebar-background-image`
+> Backgrounds for area behind sidebar.
+
+`--sidebar-background-blur`
+> How much to blur the background of the sidebar (in px).
+
+## Panels 
 
 `--panels-border-width`
+> Width of border for panels (use a value in px).
+<br>
+
 `--panels-border-color`
+> Color of border for panels.
+<br>
+
+--panels-background-color <br>
+--panels-background-image
+> Backgrounds for area behind panels.
+
+`--panels-background-blur`
+> How much to blur the background of panels (in px).
+
+## Chat
+
+`--chat-border-width`
+> Width of border for chat (use a value in px).
+<br>
+
+`--chat-border-color`
+> Color of border for chat.
+<br>
+
+--chat-background-color <br>
+--chat-background-image
+> Backgrounds for area behind chat.
+
+`--chat-background-blur`
+> How much to blur the background of chat (in px).
+
+## Threads 
+
+`--threads-margin-right`
+How far over to move floating threads from the right edge.
+
+`--threads-border-width`
+> Width of border for threads (use a value in px).
+<br>
+
+`--threads-border-color`
+> Color of border for threads.
 
 ## Chat Bubbles
 
+`--unity-chat-bubble`
+> Set to 1 to enable chat bubbles, set to 0 to disable.
+<br>
 
+`--unity-chat-bubble-background-color`
+`--unity-chat-bubble-border-color`
+`--unity-chat-bubble-code-background-color`
+> Self-explanatory. Code background is the background for codeblocks.
+
+`--unity-chat-bubble-max-width`
+> Maximum width of a chat bubble (use a percentage to be relative to chat width)
+<br>
+
+`--unity-chat-bubble-border-radius`
+> How much to round chat bubbles (px or percentage).
+<br>
+
+`--unity-chat-bubble-box-shadow-h-offset` <br>
+`--unity-chat-bubble-box-shadow-v-offset`<br>
+`--unity-chat-bubble-box-shadow-blur`
+<br>
+
+`--unity-chat-bubble-box-shadow-color-h`<br>
+`--unity-chat-bubble-box-shadow-color-s`<br>
+`--unity-chat-bubble-box-shadow-color-l`<br>
+`--unity-chat-bubble-box-shadow-color-a`
+> Shadow adjustments for chat bubbles. Shadow color should ideally be set based on your theme. 
 
 ## Settings Modals
 
