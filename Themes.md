@@ -141,9 +141,10 @@ Set to 0 to disable, else set to 1 or greater to enable. All margin/inset variab
 > Color of border for chat.
 <br>
 
---chat-background-color <br>
---chat-background-image
+`--chat-background-color` <br>
+`--chat-background-image`
 > Backgrounds for area behind chat.
+<br>
 
 `--chat-background-blur`
 > How much to blur the background of chat (in px).
@@ -152,6 +153,7 @@ Set to 0 to disable, else set to 1 or greater to enable. All margin/inset variab
 
 `--threads-margin-right`
 How far over to move floating threads from the right edge.
+<br>
 
 `--threads-border-width`
 > Width of border for threads (use a value in px).
