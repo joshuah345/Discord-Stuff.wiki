@@ -92,6 +92,7 @@ Set to 0 to disable, else set to 1 or greater to enable. All margin/inset variab
 `--guilds-background-color` <br>
 `--guilds-background-image`
 > Backgrounds for area behind guild list.
+<br>
 
 `--guilds-background-blur`
 > How much to blur the background of the guild list (in px).
@@ -122,9 +123,10 @@ Set to 0 to disable, else set to 1 or greater to enable. All margin/inset variab
 > Color of border for panels.
 <br>
 
---panels-background-color <br>
---panels-background-image
+`--panels-background-color` <br>
+`--panels-background-image`
 > Backgrounds for area behind panels.
+<br>
 
 `--panels-background-blur`
 > How much to blur the background of panels (in px).
