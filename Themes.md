@@ -46,7 +46,7 @@ Things to note:
 > Background for area behind the UI. This will only be visible if you're using `--unity-opacity`, transparent colors for elements or gaps. 
 <br>
 
-`--unity-blur-radius`
+`--unity-floating-blur-radius`
 > How much to blur backgrounds of menus and other floating items.
 <br>
 
