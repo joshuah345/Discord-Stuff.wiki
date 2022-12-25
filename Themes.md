@@ -111,6 +111,7 @@ Set to 0 to disable, else set to 1 or greater to enable. All margin/inset variab
 
 `--sidebar-border-width`
 > Width of border for sidebar (use a value in px).
+<br>
 
 `--sidebar-border-color`
 > Color of border for sidebar.
@@ -119,6 +120,7 @@ Set to 0 to disable, else set to 1 or greater to enable. All margin/inset variab
 `--sidebar-background-color` <br>
 `--sidebar-background-image`
 > Backgrounds for area behind sidebar.
+<br>
 
 `--sidebar-background-blur`
 > How much to blur the background of the sidebar (in px).
