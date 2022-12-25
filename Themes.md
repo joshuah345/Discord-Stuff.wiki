@@ -165,12 +165,13 @@ Set to 0 to disable, else set to 1 or greater to enable. All margin/inset variab
 How far over to move floating threads from the right edge.
 <br>
 
-`--threads-border-width`
-> Width of border for threads (use a value in px).
-<br>
-
 `--threads-border-color`
 > Color of border for threads.
+<br>
+
+`--threads-border-width`
+> Width of border for threads (use a value in px).
+
 
 ## Chat Bubbles
 
