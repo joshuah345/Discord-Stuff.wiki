@@ -162,7 +162,7 @@ Set to 0 to disable, else set to 1 or greater to enable. All margin/inset variab
 ## Threads 
 
 `--threads-margin-right`
-How far over to move floating threads from the right edge.
+> How far over to move floating threads from the right edge.
 <br>
 
 `--threads-border-color`
