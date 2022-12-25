@@ -36,8 +36,18 @@ Things to note:
 > These three variables control the accent color of the theme. Convert your desired color to hsl and replace the respective values. 
 <br>
 
+`--unity-background-primary` <br>
+`--unity-background-primary-rgb` <br>
+`--unity-background-secondary` <br>
+`--unity-background-secondary-alt` <br>
+`--unity-background-secondary-rgb` <br>
+`--unity-background-tertiary` <br>
+`--unity-background-tertiary-rgb`
+> These background colors override discord's stock ones. Ideally you should set these based on the theme unless you want both light and dark to have the same colors. Primary should be the darkest color, while secondary is brighter and tertiary is the brightest. Secondary-alt should be somewhere in between secondary and tertiary. RGB values should be in the format of `x,y,z`, meaning you **shouldn't** wrap your color in `rgb()`. The RGB version of colors are used across the theme when an alpha is needed.
+<br>
+
 `--unity-badge-color`
-> Background color for badges and new mention notices
+> Background color for badges and new mention notices.
 
 ## General
 
@@ -54,7 +64,7 @@ Things to note:
 > How transparent the main UI should be. Note: this changes the opacity of Sidebar/Guild List/Panels and Chat elements, meaning this applies to text and not just backgrounds. Values should be a percentage or from `0` to `1`. 
 <br>
 
-`--unity-radius`
+`--unity-border-radius`
 > How much to round (most) ui elements. A few are currently set to be circular.
 <br>
 
@@ -168,7 +178,7 @@ How far over to move floating threads from the right edge.
 > Set to 1 to enable chat bubbles, set to 0 to disable.
 <br>
 
-`--unity-chat-bubble-background-color`
+`--unity-chat-bubble-background-color` <br>
 `--unity-chat-bubble-border-color`
 `--unity-chat-bubble-code-background-color`
 > Self-explanatory. Code background is the background for codeblocks.
