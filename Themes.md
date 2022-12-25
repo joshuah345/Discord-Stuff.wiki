@@ -9,7 +9,7 @@ Things to note:
 4. Borders will not appear if you don't have a color set. Borders can have transparency as well.
 - If you would like a transparent color, I suggest using rgba(). The format is "rgba(red,green,blue,alpha)", where red, green and blue can be from 0-255 and alpha can be from 0-1.
 5. Setting border widths to `0` is the same as disabling them.
-6. Set variables to `unset` if you want them to use their default value.
+6. Comment out variables in the theme.css file if you want to use the default value.
 7. To save time, you can reuse a value of a variable across the theme by using `var(--variable-name)`.
 
 - ex. 
