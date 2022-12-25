@@ -179,7 +179,7 @@ How far over to move floating threads from the right edge.
 <br>
 
 `--unity-chat-bubble-background-color` <br>
-`--unity-chat-bubble-border-color`
+`--unity-chat-bubble-border-color` <br>
 `--unity-chat-bubble-code-background-color`
 > Self-explanatory. Code background is the background for codeblocks.
 
