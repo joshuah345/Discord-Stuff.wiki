@@ -6,6 +6,7 @@ Things to note:
 1. All background images must be in the format of url("link-to-image"). Ideally you should encode images in base64 to avoid unneeded reloading and network usage. A tool to do so can be found [here.](https://base64.guru/converter/encode/image) Choose CSS background image as the output and use the `url();` portion.
 2. Blur will not render/appear unless you have a transparent color or a background image.
 3. Background images can be used at the same time as colors in this theme. If your color has alpha (transparency) it will tint the background image to that color (aka multiplying the values). For your background image to be visible, you must have the elements background color set to `transparent` or a transparent color.
+> Example: `--chat-background-color: transparent` or --chat-background-color: rgba(0,0,0,0)`
 4. Borders will not appear if you don't have a color set. Borders can have transparency as well.
 - If you would like a transparent color, I suggest using rgba(). The format is "rgba(red,green,blue,alpha)", where red, green and blue can be from 0-255 and alpha can be from 0-1.
 5. Setting border widths to `0` is the same as disabling them.
