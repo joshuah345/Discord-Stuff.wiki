@@ -8,7 +8,7 @@ Things to note:
 3. Background images can be used at the same time as colors in this theme. If your color has alpha (transparency) it will tint the background image to that color (aka multiplying the values). For your background image to be visible, you must have the elements background color set to `transparent` or a transparent color.
 > Example: `--chat-background-color: transparent` or `--chat-background-color: rgba(0,0,0,0)`
 4. Borders will not appear if you don't have a color set. Borders can have transparency as well.
-- If you would like a transparent color, I suggest using rgba(). The format is "rgba(red,green,blue,alpha)", where red, green and blue can be from 0-255 and alpha can be from 0-1.
+- If you would like a transparent color, I suggest using rgba(). The format is `rgba(red,green,blue,alpha)`, where red, green and blue can be from 0-255 and alpha can be from 0-1. (alpha is how opaque the color should be)
 5. Setting border widths to `0` is the same as disabling them.
 6. Comment out variables in the theme.css file if you want to use the default value.
 7. To save time, you can reuse a value of a variable across the theme by using `var(--variable-name)`.
