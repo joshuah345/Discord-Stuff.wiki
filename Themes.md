@@ -1,17 +1,17 @@
-Variables in `:root` can be moved into a respective :root.theme- selector to have their setting applied per-theme and vice versa. 
-All variables existing in `:root, .theme-dark, .theme-light {}` are constant regardless of the current theme. 
+Variables in `:root[class*="theme"]` can be moved into a respective :root.theme- selector to have their setting applied per-theme and vice versa. 
+All variables present under `:root[class*="theme"]` are applied regardless of the current theme. 
 
 
 Things to note:
 1. All background images must be in the format of url("link-to-image"). Ideally you should encode images in base64 to avoid unneeded reloading and network usage. A tool to do so can be found [here.](https://base64.guru/converter/encode/image) Choose CSS background image as the output and use the `url();` portion.
 2. Blur will not render/appear unless you have a transparent color or a background image.
-3. Background images can be used at the same time as colors in this theme. If your color has alpha (transparency) it will tint the background image to that color (aka multiplying the values). For your background image to be visible, you must have the elements background color set to `transparent` or a transparent color.
-> Example: `--chat-background-color: transparent` or `--chat-background-color: rgba(0,0,0,0)`
-4. Borders will not appear if you don't have a color set. Borders can have transparency as well.
+3. Background images can be used at the same time as colors in this theme. If your color has alpha (transparency), or if you set a color and image at the same time it will tint the background image to that color (aka multiplying the values).
+4. Borders will not be visible if you don't have a color set. Borders can have transparency as well.
 - If you would like a transparent color, I suggest using rgba(). The format is `rgba(red,green,blue,alpha)`, where red, green and blue can be from 0-255 and alpha can be from 0-1. (alpha is how opaque the color should be)
 5. Setting border widths to `0` is the same as disabling them.
-6. Comment out variables in the theme.css file if you want to use the default value.
+6. Comment out variables in the theme.css file or use `unset` if you want to use the default value.
 7. To save time, you can reuse a value of a variable across the theme by using `var(--variable-name)`.
+8. Gradients are valid values for background image variables (not colors). these can't be combined with a typical image unfortunately.
 
 - ex. 
 `--sidebar-border-color: var(--guilds-border-color);`
@@ -19,10 +19,12 @@ Things to note:
 8. The current accent color can be reused as a single color. its variable is `var(--brand-experiment)`
 
 "guilds" refers to the server list. <br>
-"Sidebar" refers to the channel/chats list. <br>
-"panels" refers to the area where your username and VC controls appears.<br>
+"sidebar" refers to the channel/chats list. <br>
+**NEW IN v.1.0.0** | "base" is the container that groups the sidebar, panels and chat elements <br>
+"panels" refers to the area where your username and VC controls appear.<br>
 "chat" is either the chat area or whatever exists to the right of the sidebar. <br>
-"threads" refer to open forum posts.
+"threads" refer to open forum posts and open threads. <br>
+**NEW IN v.1.0.0** | "header" is for the area where tabs, tools and the channel description reside.
 
 ***
 
@@ -44,7 +46,7 @@ Things to note:
 `--unity-background-secondary-rgb` <br>
 `--unity-background-tertiary` <br>
 `--unity-background-tertiary-rgb`
-> These background colors override discord's stock ones. Ideally you should set these based on the theme unless you want both light and dark to have the same colors. Primary should be the darkest color, while secondary is brighter and tertiary is the brightest. Secondary-alt should be somewhere in between secondary and tertiary. RGB values should be in the format of `x,y,z`, meaning you **shouldn't** wrap your color in `rgb()`. The RGB version of colors are used across the theme when an alpha is needed.
+> These background colors override discord's stock ones. Ideally you should set these based on the theme unless you want both light and dark to have the same colors. Primary should be the darkest color, while secondary is brighter and tertiary is the brightest. Secondary-alt should be somewhere in between secondary and tertiary. RGB values should be in the format of `r,g,b`, meaning you **shouldn't** wrap your color in `rgb()`. The RGB version of colors are used across the theme when an alpha is needed. secondary-alt should have a brightness between secondary and tertiary.
 <br>
 
 `--unity-badge-color`
@@ -52,17 +54,20 @@ Things to note:
 
 ## General
 
+`--unity-wordmark`
+> Text to appear as the wordmark on platform-windows (this is what appears in the top left of the titlebar).
+
 `--unity-background-image` <br>
 `--unity-background-color`
-> Background for area behind the UI. This will only be visible if you're using `--unity-opacity`, transparent colors for elements or gaps. 
+> Background for area behind the interface. This will only be visible if you're using `--unity-opacity`, transparent colors for elements or gaps. 
 <br>
 
 `--unity-floating-blur-radius`
-> How much to blur backgrounds of menus and other floating items.
+> How much to blur backgrounds of menus, dropdowns and other floating items.
 <br>
 
 `--unity-opacity`
-> How transparent the main UI should be. Note: this changes the opacity of Sidebar/Guild List/Panels and Chat elements, meaning this applies to text and not just backgrounds. Values should be a percentage or from `0` to `1`. 
+> How transparent the main UI should be. Note: this changes the opacity of all main elements, meaning this applies to text and not just backgrounds. Values should be a percentage or a value between `0` to `1`. 
 <br>
 
 `--unity-border-radius`
@@ -75,7 +80,7 @@ Things to note:
 ## Gaps
 
 `--unity-gaps`
-> Toggle for gaps between ui elements (guilds, sidebar, notices, chat).
+> Toggle for gaps between ui elements (guilds, sidebar, panels, notices, chat).
 Set to 0 to disable, else set to 1 or greater to enable. All margin/inset variables (that aren't for settings modal) will do nothing while this is set to 0. Setting this to 0 will also disable all borders.
 <br>
 
@@ -126,6 +131,8 @@ Set to 0 to disable, else set to 1 or greater to enable. All margin/inset variab
 `--sidebar-background-blur`
 > How much to blur the background of the sidebar (in px).
 
+##Base 
+
 ## Panels 
 
 `--panels-border-width`
@@ -175,6 +182,14 @@ Set to 0 to disable, else set to 1 or greater to enable. All margin/inset variab
 `--threads-border-width`
 > Width of border for threads (use a value in px).
 
+## Headers
+
+`--header-background-color` 
+> Background color for area behind headers.
+<br>
+
+`--header-background-blur`
+> How much to blur the background of the header (in px).
 
 ## Chat Bubbles
 
@@ -208,22 +223,6 @@ Set to 0 to disable, else set to 1 or greater to enable. All margin/inset variab
 
 ## Settings Modals
 
-`--unity-settings-icons`
-> Set to `1` to enable icons in User Settings. Set to `0` to disable.
-<br>
-
-`--unity-settings-icon-size`
-> Size of icons in User Settings.
-<br>
-
-`--hide-ui-settings-open`
-> Set to `1` to hide the main user interface when any settings overlays (User Settings/Server Settings/Thread Settings) are present. 
-<br>
-
-`--settings-margin`
-> How large the gap between the Settings window and window edge should be. By default, this is relative to the viewport (window) size. (vh/vw sizes prefered.)
-<br>
-
-`--settings-bg-blur-radius`
-> How intense the background blur should be when settings are open.
-<br>
+All options for settings including icons and the modal option has been removed in v1.
+Due to changes within Discord, settings icons have been broken and i have not yet fixed them.
+The modal option only worked properly up to a certain viewport with and better implementations exist.
