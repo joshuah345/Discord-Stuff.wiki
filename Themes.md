@@ -131,7 +131,23 @@ Set to 0 to disable, else set to 1 or greater to enable. All margin/inset variab
 `--sidebar-background-blur`
 > How much to blur the background of the sidebar (in px).
 
-##Base 
+## Base 
+
+`--base-border-width`
+> Width of border for base group (use a value in px).
+<br>
+
+`--base-border-color`
+> Color of border for base group.
+<br>
+
+`--base-background-color` <br>
+`--base-background-image`
+> Backgrounds for area behind base group.
+<br>
+
+`--base-background-blur`
+> How much to blur the background of the base group (in px).
 
 ## Panels 
 
