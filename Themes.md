@@ -3,20 +3,20 @@ All variables present under `:root[class*="theme"]` are applied regardless of th
 
 
 Things to note:
-1. All background images must be in the format of url("link-to-image"). Ideally you should encode images in base64 to avoid unneeded reloading and network usage. A tool to do so can be found [here.](https://base64.guru/converter/encode/image) Choose CSS background image as the output and use the `url();` portion.
-2. Blur will not render/appear unless you have a transparent color or a background image.
-3. Background images can be used at the same time as colors in this theme. If your color has alpha (transparency), or if you set a color and image at the same time it will tint the background image to that color (aka multiplying the values).
-4. Borders will not be visible if you don't have a color set. Borders can have transparency as well.
+- All background images must be in the format of url("link-to-image"). Ideally you should encode images in base64 to avoid unneeded reloading and network usage. A tool to do so can be found [here.](https://base64.guru/converter/encode/image) Choose CSS background image as the output and use the `url();` portion.
+- Blur will not render/appear unless you have a transparent color or a background image.
+- Background images can be used at the same time as colors in this theme. If your color has alpha (transparency), or if you set a color and image at the same time it will tint the background image to that color (aka multiplying the values).
+- Borders will not be visible if you don't have a color set. Borders can have transparency as well.
 - If you would like a transparent color, I suggest using rgba(). The format is `rgba(red,green,blue,alpha)`, where red, green and blue can be from 0-255 and alpha can be from 0-1. (alpha is how opaque the color should be)
-5. Setting border widths to `0` is the same as disabling them.
-6. Comment out variables in the theme.css file or use `unset` if you want to use the default value.
-7. To save time, you can reuse a value of a variable across the theme by using `var(--variable-name)`.
-8. Gradients are valid values for background image variables (not colors). these can't be combined with a typical image unfortunately.
+- Setting border widths to `0` is the same as disabling them.
+- Comment out variables in the theme.css file or use `unset` if you want to use the default value.
+- To save time, you can reuse a value of a variable across the theme by using `var(--variable-name)`.
+- Gradients are valid values for background image variables (not colors). these can't be combined with a typical image unfortunately.
 
 - ex. 
 `--sidebar-border-color: var(--guilds-border-color);`
 
-8. The current accent color can be reused as a single color. its variable is `var(--brand-experiment)`
+- The current accent color can be reused as a single color. its variable is `var(--brand-experiment)`
 
 "guilds" refers to the server list. <br>
 "sidebar" refers to the channel/chats list. <br>
