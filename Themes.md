@@ -7,7 +7,7 @@ Things to note:
 - Blur will not render/appear unless you have a transparent color or a background image.
 - Background images can be used at the same time as colors in this theme. If your color has alpha (transparency), or if you set a color and image at the same time it will tint the background image to that color (aka multiplying the values).
 - Borders will not be visible if you don't have a color set. Borders can have transparency as well.
-- If you would like a transparent color, I suggest using rgba(). The format is `rgba(red,green,blue,alpha)`, where red, green and blue can be from 0-255 and alpha can be from 0-1. (alpha is how opaque the color should be)
+- If you would like a transparent color, I suggest using rgba(). The format is `rgba(red,green,blue,alpha)`, where red, green and blue can be from 0-255 and alpha can be from 0-1 or a percentage. (alpha is how opaque the color should be)
 - Setting border widths to `0` is the same as disabling them.
 - Comment out variables in the theme.css file or use `unset` if you want to use the default value.
 - To save time, you can reuse a value of a variable across the theme by using `var(--variable-name)`.
@@ -62,6 +62,10 @@ Things to note:
 > Background for area behind the interface. This will only be visible if you're using `--unity-opacity`, transparent colors for elements or gaps. 
 <br>
 
+`--unity-background-floating`
+> Background color for floating objects (menus, dropdowns, tooltops, popouts)
+<br>
+
 `--unity-floating-blur-radius`
 > How much to blur backgrounds of menus, dropdowns and other floating items.
 <br>
@@ -80,7 +84,7 @@ Things to note:
 ## Gaps
 
 `--unity-gaps`
-> Toggle for gaps between ui elements (guilds, sidebar, panels, notices, chat).
+> Toggle for gaps between UI elements (guilds, sidebar, panels, notices, chat).
 Set to 0 to disable, else set to 1 or greater to enable. All margin/inset variables (that aren't for settings modal) will do nothing while this is set to 0. Setting this to 0 will also disable all borders.
 <br>
 
@@ -187,8 +191,6 @@ Set to 0 to disable, else set to 1 or greater to enable. All margin/inset variab
 
 ## Threads 
 
-`--threads-margin-right`
-> How far over to move floating threads from the right edge.
 <br>
 
 `--threads-border-color`
