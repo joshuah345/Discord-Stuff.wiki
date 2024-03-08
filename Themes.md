@@ -1,5 +1,5 @@
-Variables in `:root[class*="theme"]` can be moved into a respective :root.theme- selector to have their setting applied per-theme and vice versa. 
-All variables present under `:root[class*="theme"]` are applied regardless of the current theme. 
+Variables in `*[class*="theme"]` can be moved into a respective `*.theme-` selector to have their setting applied per-theme and vice versa. 
+All variables present under `*[class*="theme"]` are applied regardless of the current theme. Nitro themes aren't supported at the current moment.
 
 
 Things to note:
@@ -12,6 +12,7 @@ Things to note:
 - Comment out variables in the theme.css file or use `unset` if you want to use the default value.
 - To save time, you can reuse a value of a variable across the theme by using `var(--variable-name)`.
 - Gradients are valid values for background image variables (not colors). these can't be combined with a typical image unfortunately.
+- For Main app transparency to be visible, Unity's main background (`--unity-background-color`) must be set to a color that isn't fully opaque, nor can you have a background image (at the moment).
 
 - ex. 
 `--sidebar-border-color: var(--guilds-border-color);`
@@ -36,7 +37,7 @@ Things to note:
 `--unity-accent-hue` <br>
 `--unity-accent-saturation` <br>
 `--unity-accent-lightness`
-> These three variables control the accent color of the theme. Convert your desired color to hsl and replace the respective values. 
+> These three variables control the accent color of the theme. Convert your desired color to HSL and replace the respective values. 
 <br>
 
 `--unity-background-primary` <br>
@@ -53,9 +54,6 @@ Things to note:
 > Background color for badges and new mention notices.
 
 ## General
-
-`--unity-wordmark`
-> Text to appear as the wordmark on platform-windows (this is what appears in the top left of the titlebar).
 
 `--unity-background-image` <br>
 `--unity-background-color`
