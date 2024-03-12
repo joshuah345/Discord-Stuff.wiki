@@ -58,7 +58,7 @@ Things to note:
 <br>
 
 `--unity-background-floating`
-> Background color for floating objects (menus, dropdowns, tooltops, popouts)
+> Background color for floating objects (menus, dropdowns, tooltips, popouts)
 <br>
 
 `--unity-floating-blur-radius`
@@ -70,7 +70,7 @@ Things to note:
 <br>
 
 `--unity-border-radius`
-> How much to round (most) ui elements. A few are currently set to be circular.
+> How much to round (most) ui elements. A few are currently set to be circular. (value should be in `px`)
 <br>
 
 `--unity-custom-font`
