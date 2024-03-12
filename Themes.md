@@ -50,9 +50,6 @@ Things to note:
 > These background colors override discord's stock ones. Ideally you should set these based on the theme unless you want both light and dark to have the same colors. Primary should be the darkest color, while secondary is brighter and tertiary is the brightest. Secondary-alt should be somewhere in between secondary and tertiary. RGB values should be in the format of `r,g,b`, meaning you **shouldn't** wrap your color in `rgb()`. The RGB version of colors are used across the theme when an alpha is needed. secondary-alt should have a brightness between secondary and tertiary.
 <br>
 
-`--unity-badge-color`
-> Background color for badges and new mention notices.
-
 ## General
 
 `--unity-background-image` <br>
